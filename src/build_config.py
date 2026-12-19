@@ -59,7 +59,9 @@ c["Kernel"]["Quirks"].update(
 
 # Misc
 b = c["Misc"]["Boot"]
-b.update(HideAuxiliary=True, PickerMode="Builtin", ShowPicker=True, Timeout=5)
+# WHY: the installer (com.apple.recovery.boot) is an auxiliary entry;
+# hiding it left only the stick's own BOOTx64.efi, which re-entered OpenCore.
+b.update(HideAuxiliary=False, PickerMode="Builtin", ShowPicker=True, Timeout=5)
 c["Misc"]["Debug"].update(AppleDebug=True, ApplePanic=True, DisableWatchDog=True, Target=67)
 c["Misc"]["Security"].update(AllowSetDefault=True, BlacklistAppleUpdate=True,
     ScanPolicy=0, SecureBootModel="Disabled", Vault="Optional",
