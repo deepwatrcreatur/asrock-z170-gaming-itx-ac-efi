@@ -1,0 +1,4 @@
+# Filled configs and serials stay local.
+*.private
+*-filled.plist
+/usb/
