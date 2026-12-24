@@ -49,7 +49,18 @@ c["Kernel"]["Add"] = [kext(k) for k in (
     "Lilu.kext", "VirtualSMC.kext", "SMCProcessor.kext", "SMCSuperIO.kext",
     "WhateverGreen.kext", "AppleALC.kext", "IntelMausi.kext", "NVMeFix.kext",
     "RestrictEvents.kext")]
-c["Kernel"]["Block"] = []
+# WHY: without Bluetooth hardware, IOBluetoothFamily attaches a ghost UART
+# controller on MacPro7,1, causing BlueTool/bluetoothd to crash-loop every 31s
+# and leak Mach ports into WirelessRadioManagerd and audioaccessoryd.
+c["Kernel"]["Block"] = [{
+    "Arch": "Any",
+    "Comment": "Disable Bluetooth stack on Bluetooth-less hackintosh",
+    "Enabled": True,
+    "Identifier": "com.apple.iokit.IOBluetoothFamily",
+    "MaxKernel": "",
+    "MinKernel": "",
+    "Strategy": "Exclude",
+}]
 c["Kernel"]["Patch"] = []
 c["Kernel"]["Force"] = []
 c["Kernel"]["Quirks"].update(

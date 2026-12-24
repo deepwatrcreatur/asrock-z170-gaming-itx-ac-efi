@@ -16,7 +16,10 @@ Built 2026-12-19; not yet booted.
   returns `_STA = 0`. Sources in `src/acpi/`.
 - **Kexts:** Lilu, VirtualSMC (SMCProcessor, SMCSuperIO), WhateverGreen,
   AppleALC (layout-id 1 on `Pci(0x1f,0x3)`), IntelMausi, NVMeFix,
-  RestrictEvents (MacPro7,1 memory and PCI warnings).
+  RestrictEvents (MacPro7,1 memory and PCI warnings). `Kernel -> Block`
+  excludes `com.apple.iokit.IOBluetoothFamily` so Bluetooth-less builds do not
+  hit a 31 s `BlueTool`/`bluetoothd` `/dev/cu.BLTH` crash loop leaking Mach
+  ports into `WirelessRadioManagerd` and `audioaccessoryd`.
 - **Quirks:** Dortania's Skylake desktop set, `AppleCpuPmCfgLock` and
   `AppleXcpmCfgLock` (CFG Lock unknown), `DisableIoMapper` (VT-d),
   `SecureBootModel=Disabled` as on the working Tahoe EFI of pyrite.
